@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Arduino IDE temporary files
+*.tmp
+*.bak
+*.swp
+
+# Build output
+build/
+*.elf
+*.hex
+*.bin
+*.map
+
+# VS Code
+.vscode/
+
+# Arduino CLI
+.sketches/
+
+# Logs
+*.log

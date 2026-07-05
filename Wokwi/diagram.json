@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard-half", "id": "bb1", "top": -3, "left": 310, "attrs": {} },
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0.6, "left": -19.8, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": 236.8,
+      "left": 149.6,
+      "attrs": { "pins": "i2c" }
+    },
+    { "type": "wokwi-hc-sr04", "id": "ultrasonic1", "top": -152.1, "left": 351.1, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "ultrasonic2", "top": -152.1, "left": 543.1, "attrs": {} },
+    {
+      "type": "wokwi-servo",
+      "id": "servo1",
+      "top": -126.8,
+      "left": 153.6,
+      "attrs": { "hornColor": "white" }
+    },
+    { "type": "wokwi-ds1307", "id": "rtc1", "top": 234.6, "left": 566.5, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 261.6,
+      "left": -7.8,
+      "attrs": { "volume": "0.1" }
+    }
+  ],
+  "connections": [
+    [ "uno:5V", "bb1:bp.1", "red", [ "v0" ] ],
+    [ "uno:GND.2", "bb1:bn.1", "black", [ "v0" ] ],
+    [ "bz1:2", "uno:6", "red", [ "v0" ] ],
+    [ "bz1:1", "bb1:bn.2", "black", [ "v0" ] ],
+    [ "servo1:V+", "bb1:bp.2", "red", [ "h0" ] ],
+    [ "servo1:GND", "bb1:bn.3", "black", [ "h0" ] ],
+    [ "servo1:PWM", "uno:10", "blue", [ "h0" ] ],
+    [ "ultrasonic1:VCC", "bb1:bp.3", "red", [ "v0" ] ],
+    [ "ultrasonic1:GND", "bb1:bn.4", "black", [ "v0" ] ],
+    [ "ultrasonic1:TRIG", "uno:3", "orange", [ "v28.8", "h-225.2" ] ],
+    [ "ultrasonic1:ECHO", "uno:2", "gold", [ "h-0.8", "v115.2", "h-224.9" ] ],
+    [ "ultrasonic2:VCC", "bb1:bp.5", "red", [ "v182.4", "h-232" ] ],
+    [ "ultrasonic2:GND", "bb1:bn.5", "black", [ "v278.4", "h-262" ] ],
+    [ "ultrasonic2:TRIG", "uno:4", "orange", [ "v86.4", "h-426.7" ] ],
+    [ "ultrasonic2:ECHO", "uno:5", "gold", [ "v153.6", "h-446.2" ] ],
+    [ "rtc1:GND", "bb1:bn.6", "black", [ "h0" ] ],
+    [ "rtc1:5V", "bb1:bp.6", "red", [ "v-29.2", "h-153.6", "v-47.1" ] ],
+    [ "uno:A5.2", "bb1:18t.e", "blue", [ "v0" ] ],
+    [ "uno:A4.2", "bb1:19t.e", "green", [ "v105.6", "h431.6" ] ],
+    [ "rtc1:SDA", "bb1:19t.d", "green", [ "h0" ] ],
+    [ "rtc1:SCL", "bb1:18t.d", "blue", [ "h0" ] ],
+    [ "lcd1:GND", "bb1:bn.7", "black", [ "v-38.4", "h257.6" ] ],
+    [ "lcd1:VCC", "bb1:bp.8", "red", [ "h-19.2", "v-57.5", "h286.4" ] ],
+    [ "lcd1:SDA", "bb1:19t.c", "green", [ "h-48", "v-47.8", "h403.2" ] ],
+    [ "lcd1:SCL", "bb1:18t.c", "blue", [ "v-86.1", "h345.6" ] ]
+  ],
+  "dependencies": {}
+}
